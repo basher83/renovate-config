@@ -99,5 +99,5 @@ mise run bundle:check
 
 [tasks."bundle:lint"]
 description = "Lint all authored governance documents and generated navigation"
-tools = { uv = "0.12.3", rumdl = "0.2.78" }
+tools = { uv = "0.12.3", rumdl = "0.4.2" }
 run = "uv run --script bundle/references/attesters/lint_bundle.py"

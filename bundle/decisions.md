@@ -4,7 +4,7 @@ title: Renovate-config prospective decisions
 description: This record preserves material decisions, their authority, rationale, scope, and revisit conditions.
 tags: [governance]
 status: stable
-generated: { by: cursor_agent/Grok 4.7, at: 2026-10-14T01:47:07-04:00 }
+generated: { by: claude_code_agent/Claude Opus 5.5, at: 2026-12-18T15:43:03Z }
 sources:
   - id: review-verdicts
     resource: https://github.com/basher83/renovate-config/pull/123#issuecomment-6025792492
@@ -97,8 +97,8 @@ Keep routine maintenance records proportionate. Preserve prior rationale when su
   `docker.io/library/python`, do not match. `allowedVersions` is a regex, not `<3.15`: Docker tags such as
   `3.14.2-slim` are valid semver prereleases, and Renovate's semver fallback for Docker would reject every one of
   them. Consumers extend stack presets after the root preset, so the `<3.14` caps in `ansible.json` and
-  `python-mcp.json` still win where they apply. The AGENTS.md line placing runtime caps in stack presets needs a
-  separate operator-approved edit.
+  `python-mcp.json` still win where they apply. The AGENTS.md preset rule now names `default.json` as the home
+  of the one global Python line; the operator approved that wording on 2026-12-18, and it lands with this change.
 - **Evidence and limits:** The Renovate **45.43.1** replay runs `applyPackageRules` and `filterVersions`, with
   Renovate's dependency-name normalization, for root, Ansible, and MCP consumer shapes. It covers seven Python
   dependency shapes and a `node` control. Root consumers get 3.14.7 and 3.14.11 but not 3.15.x. A pyenv `3.13`

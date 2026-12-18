@@ -64,7 +64,7 @@ consumer changes, and operator attention cost. Other PRs: concise summary and ve
 
 ## Preset rules
 
-- Python runtime caps go in stack presets (`python-mcp.json`, `ansible.json`), never global `mise.json`.
+- Stack-specific Python caps go in stack presets (`python-mcp.json`, `ansible.json`). The one global Python line lives in `default.json` (D018).
 - Automerge risk categories in `bundle/preset-management.md` guide recommendations; they don't authorize changes.
 
 Renovate docs: <https://docs.renovatebot.com/>

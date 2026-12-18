@@ -3,8 +3,8 @@
 ## 2026-12-18
 
 * **Update**: Prepared [D018](/decisions.md#2026-12-18--d018-hold-the-python-runtime-on-the-314-line) for
-  [#137](https://github.com/basher83/renovate-config/issues/137): `default.json` holds `python` below 3.15 for
-  every consumer, with a Renovate 45.43.1 replay receipt. The stack caps stay stricter. Adoption is the operator's
+  [#137](https://github.com/basher83/renovate-config/issues/137): `default.json` holds `python` on 3.14 or older
+  for every consumer, with a Renovate 45.43.1 replay receipt. The stack caps stay stricter. Adoption is the operator's
   merge.
 
 ## 2026-10-14

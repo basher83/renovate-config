@@ -88,19 +88,23 @@ Keep routine maintenance records proportionate. Preserve prior rationale when su
   updates carry no gate. Version caps existed only in `ansible.json` and `python-mcp.json`, and AGENTS.md places
   runtime caps in stack presets.
 - **Outcome: requested by the operator; adoption is the operator's merge of the implementing PR.** `default.json`
-  holds every dependency named `python` below 3.15. Python 3.14 is in bugfix support, while 3.13 is
+  holds every dependency named `python` on 3.14 or older. Python 3.14 is in bugfix support, while 3.13 is
   security-only. 3.14.x patches keep their D017 handling, repositories still on 3.13 can move to 3.14 and no
   further, and a newer line is a deliberate edit of this rule.
-- **Scope and rationale:** `default.json` only. The rule matches by dependency name, which the mise, pyenv,
-  Dockerfile, and `actions/setup-python` extractors all emit as `python`. The pep621 `requires-python` range
-  sets only `packageName`, and the replay does not cover it. Docker images
-  named with a registry prefix, such as `docker.io/library/python`, do not match. Consumers extend stack presets
-  after the root preset, so the `<3.14` caps in `ansible.json` and `python-mcp.json` still win where they apply.
-  The AGENTS.md line placing runtime caps in stack presets needs a separate operator-approved edit.
-- **Evidence and limits:** The Renovate **45.43.1** replay runs `applyPackageRules` and `filterVersions` for root,
-  Ansible, and MCP consumer shapes across five extractor shapes. Root consumers get 3.14.7 and 3.14.11 but not
-  3.15.x, a pyenv `3.13` moves only to `3.14`, and setup-python stops at 3.14.11. The replay fails when the rule
-  is removed. It does not run extraction, datasource lookups, branch grouping, or the dashboard.[^d018-replay]
+- **Scope and rationale:** `default.json` only. The rule matches by dependency name. The mise, pyenv, Dockerfile,
+  `actions/setup-python`, and pep621 `requires-python` dependencies all carry `python` after Renovate normalizes
+  names; other extractors that emit `python` match too. Docker images named with a registry prefix, such as
+  `docker.io/library/python`, do not match. `allowedVersions` is a regex, not `<3.15`: Docker tags such as
+  `3.14.2-slim` are valid semver prereleases, and Renovate's semver fallback for Docker would reject every one of
+  them. Consumers extend stack presets after the root preset, so the `<3.14` caps in `ansible.json` and
+  `python-mcp.json` still win where they apply. The AGENTS.md line placing runtime caps in stack presets needs a
+  separate operator-approved edit.
+- **Evidence and limits:** The Renovate **45.43.1** replay runs `applyPackageRules` and `filterVersions`, with
+  Renovate's dependency-name normalization, for root, Ansible, and MCP consumer shapes. It covers seven Python
+  dependency shapes and a `node` control. Root consumers get 3.14.7 and 3.14.11 but not 3.15.x. A pyenv `3.13`
+  moves only to `3.14`, `3.14.2-slim` reaches `3.14.11-slim`, and setup-python stops at 3.14.11. `node` keeps no
+  cap. The replay fails when the rule is removed, loosened to 3.15, tightened to 3.13, unscoped, or written as
+  `<3.15`. It does not run extraction, datasource lookups, branch grouping, or the dashboard.[^d018-replay]
 - **Known effects:** A consumer already on 3.15 (for example `lunar-claude` after #88) gets no Python updates
   until it returns to 3.14 or the line moves. Open 3.15 PRs, such as Omni-Scale #48 and Virgo-Core #79, should
   close or retarget to 3.14 on the next run; that is unobserved. Virgo-Core pins mise `python` 3.14.2 under the

@@ -25,5 +25,12 @@
     ],
     "automerge": true,
     "minimumReleaseAge": null
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Hold every dependency named python (mise, pyenv, Dockerfile, setup-python, requires-python, and others) on 3.14 or older; patches still flow, and a newer line is a deliberate edit here (D018). A regex, because Docker tags such as 3.14.2-slim parse as semver prereleases and fail a <3.15 range",
+      "matchDepNames": ["python"],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/"
+    }
+  ]
 }

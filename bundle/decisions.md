@@ -4,7 +4,7 @@ title: Renovate-config prospective decisions
 description: This record preserves material decisions, their authority, rationale, scope, and revisit conditions.
 tags: [governance]
 status: stable
-generated: { by: cursor_agent/Grok 4.7, at: 2026-10-14T01:47:07-04:00 }
+generated: { by: claude_code_agent/Claude Opus 5.5, at: 2026-12-18T15:43:03Z }
 sources:
   - id: review-verdicts
     resource: https://github.com/basher83/renovate-config/pull/123#issuecomment-6025792492
@@ -50,6 +50,12 @@ sources:
   - id: check-gating
     resource: https://github.com/basher83/renovate-config/blob/09d32da0cbd806816725c369e77b4a3d79b6eea4/research/2026-10-09-automerge-check-gating.md
     title: Research record on what gates Renovate automerge
+  - id: d018-request
+    resource: https://github.com/basher83/renovate-config/issues/137
+    title: Operator request to hold Python on one stable line, with the measured cause
+  - id: d018-replay
+    resource: ../sources/evaluate/2026-12-18-d018-python-line-receipt.json
+    title: Renovate 45.43.1 package-rule and allowedVersions filter replay for the Python line cap
   - id: d017-inventory
     resource: ../sources/evaluate/2026-10-12-d017-consumer-inventory.json
     title: D017 consumer inventory of default branches, 2026-10-12 ET
@@ -73,6 +79,38 @@ approval for existing preset rules or turn a journal entry into an acceptance re
 For each material decision, record the question and prior position, outcome, authority, effective scope,
 rationale, evidence, implementation and verification state, and revisit or supersession conditions.
 Keep routine maintenance records proportionate. Preserve prior rationale when superseding an entry.
+
+## 2026-12-18 — D018: Hold the Python runtime on the 3.14 line
+
+- **Question and prior position:** The operator asked why consumers keep receiving Python 3.15 and paying for
+  compatibility work, and directed a pin to one stable line.[^d018-request] Under D017, mise `python` minors wait
+  for Dependency Dashboard approval but are still offered, and Docker, pyenv, and `actions/setup-python` Python
+  updates carry no gate. Version caps existed only in `ansible.json` and `python-mcp.json`, and AGENTS.md places
+  runtime caps in stack presets.
+- **Outcome: requested by the operator; adoption is the operator's merge of the implementing PR.** `default.json`
+  holds every dependency named `python` on 3.14 or older. Python 3.14 is in bugfix support, while 3.13 is
+  security-only. 3.14.x patches keep their D017 handling, repositories still on 3.13 can move to 3.14 and no
+  further, and a newer line is a deliberate edit of this rule.
+- **Scope and rationale:** `default.json` only. The rule matches by dependency name. The mise, pyenv, Dockerfile,
+  `actions/setup-python`, and pep621 `requires-python` dependencies all carry `python` after Renovate normalizes
+  names; other extractors that emit `python` match too. Docker images named with a registry prefix, such as
+  `docker.io/library/python`, do not match. `allowedVersions` is a regex, not `<3.15`: Docker tags such as
+  `3.14.2-slim` are valid semver prereleases, and Renovate's semver fallback for Docker would reject every one of
+  them. Consumers extend stack presets after the root preset, so the `<3.14` caps in `ansible.json` and
+  `python-mcp.json` still win where they apply. The AGENTS.md preset rule now names `default.json` as the home
+  of the one global Python line; the operator approved that wording on 2026-12-18, and it lands with this change.
+- **Evidence and limits:** The Renovate **45.43.1** replay runs `applyPackageRules` and `filterVersions`, with
+  Renovate's dependency-name normalization, for root, Ansible, and MCP consumer shapes. It covers seven Python
+  dependency shapes and a `node` control. Root consumers get 3.14.7 and 3.14.11 but not 3.15.x. A pyenv `3.13`
+  moves only to `3.14`, `3.14.2-slim` reaches `3.14.11-slim`, and setup-python stops at 3.14.11. `node` keeps no
+  cap. The replay fails when the rule is removed, loosened to 3.15, tightened to 3.13, unscoped, or written as
+  `<3.15`. It does not run extraction, datasource lookups, branch grouping, or the dashboard.[^d018-replay]
+- **Known effects:** A consumer already on 3.15 (for example `lunar-claude` after #88) gets no Python updates
+  until it returns to 3.14 or the line moves. Open 3.15 PRs, such as Omni-Scale #48 and Virgo-Core #79, should
+  close or retarget to 3.14 on the next run; that is unobserved. Virgo-Core pins mise `python` 3.14.2 under the
+  `ansible.json` `<3.14.0` cap, so it already receives no mise Python patches.
+- **Revisit conditions:** Move the line when its bugfix support ends (3.14: about October 2027) or when the
+  operator chooses a newer line after checking the stack caps.
 
 ## 2026-10-13 — D017: mise runtime/tool split and Terraform required_provider matching
 
@@ -505,6 +543,8 @@ identify what must be preserved first; this adoption does not delete either file
 The [local contract](/governance.md) defines the adopted authority and verification boundaries reflected
 in this record.[^local-contract] [Formatting guidance](/formatting.md) owns the metadata style.
 
+[^d018-request]: Operator request and measured cause, filed as an issue on 2026-12-18.
+[^d018-replay]: Package-rule and version-filter replay; it does not run extraction, lookup, grouping, or the dashboard.
 [^branch-config]: Upstream source at the replayed version: any upgrade's approval gates the branch; all must automerge.
 [^d017-inventory]: Read-only inventory of default branches; its three bossjones entries are out of scope.
 [^d017-replay]: Local package-rule replay with branch grouping; it does not run lookup, branchify filtering, or the dashboard.

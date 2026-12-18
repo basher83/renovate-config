@@ -4,7 +4,7 @@ title: Preset Management Strategy
 description: This guide applies the operating contract to preset changes, consumer evidence, and validation.
 tags: [presets]
 status: draft
-generated: { by: codex_agent/GPT 6.1 Sol, at: 2026-10-07T23:55:09-04:00 }
+generated: { by: claude_code_agent/Claude Opus 5.5, at: 2026-12-18T15:43:03Z }
 sources:
   - id: prior-guide
     resource: "https://github.com/basher83/renovate-config/blob/e06380002719988d6654aad293eee9ee295fc0d2/docs/preset-management.md"
@@ -12,6 +12,9 @@ sources:
   - id: local-contract
     resource: /governance.md
     title: Local operating contract
+  - id: d018
+    resource: /decisions.md#2026-12-18--d018-hold-the-python-runtime-on-the-314-line
+    title: D018 global Python line in default.json
 ---
 
 # Preset Management Strategy
@@ -69,7 +72,8 @@ Examples:
 - `kubernetes.json` – Kubernetes, Helm, Kustomize, and Talhelper repos.
 
 > Note: `mise.json` is globally included in `default.json` for mise-managed development tool updates.
-> Python runtime caps are handled in stack-specific presets (`python-mcp.json`, `ansible.json`).
+> `default.json` holds the Python runtime on one stable line for every consumer (D018).[^d018] Stricter,
+> stack-specific Python caps stay in `python-mcp.json` and `ansible.json`.
 
 ---
 
@@ -363,3 +367,4 @@ action requiring approval of the concrete result.
 Apply the [accepted tags](/formatting.md#use-the-accepted-tag-vocabulary),
 [bundle cross-links](/formatting.md#use-bundle-absolute-cross-links), and
 [history conventions](/formatting.md#record-scoped-history) when documenting a preset change.
+[^d018]: Operator-requested global Python line; adoption is the operator merge of the implementing PR.

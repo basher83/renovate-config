@@ -1,0 +1,324 @@
+{
+  "decision": "D018",
+  "renovateVersion": "45.43.1",
+  "generatedBy": "scripts/replay-d018.mjs",
+  "inputs": {
+    "default.json": "f402a84c3a4badb0c49781f7f0daf278865f6d792f8f1bf0264691976b155a7f",
+    "presets/mise.json": "6b46401a3bd33b004a5c65c924a1930b6c0098694b30e99b5bb1d2d987a1fbfa",
+    "presets/github-actions-security.json": "f8b7551a0ae2f57c9053600f85b8e0eb10e060a299e204502be3a033c8e74671",
+    "presets/python.json": "c81872337a39cf6730f44f3a4a3ee5f505afd61ba4b4a21dcfd3a82c994e2d2c",
+    "presets/ansible.json": "f471dd73f60acd87e554e46eaca69e674ef7e3eac573a851dafe014e3c7fde5a",
+    "presets/python-mcp.json": "289baa8a859304ff742bb1cb39c4f48dee60c2f457d724a77b88884358a41094"
+  },
+  "limits": "applyPackageRules + filterVersions over fixed release lists, with normalizeDepNames modelled; no extraction, datasource lookup, branch grouping, or dashboard.",
+  "cases": [
+    {
+      "consumer": "root",
+      "dep": "mise",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.14.11",
+        "3.15.0rc1",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.7",
+        "3.14.11"
+      ]
+    },
+    {
+      "consumer": "root",
+      "dep": "mise-on-3.15",
+      "currentVersion": "3.15.2",
+      "candidates": [
+        "3.15.3"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": []
+    },
+    {
+      "consumer": "root",
+      "dep": "pyenv",
+      "currentVersion": "3.13",
+      "candidates": [
+        "3.14",
+        "3.15"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14"
+      ]
+    },
+    {
+      "consumer": "root",
+      "dep": "dockerfile-minor-tag",
+      "currentVersion": "3.14-slim",
+      "candidates": [
+        "3.15-slim"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": []
+    },
+    {
+      "consumer": "root",
+      "dep": "dockerfile-patch-tag",
+      "currentVersion": "3.14.2-slim",
+      "candidates": [
+        "3.14.3-slim",
+        "3.14.11-slim",
+        "3.15.0-slim",
+        "3.15.3-slim"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.3-slim",
+        "3.14.11-slim"
+      ]
+    },
+    {
+      "consumer": "root",
+      "dep": "setup-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.11",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.11"
+      ]
+    },
+    {
+      "consumer": "root",
+      "dep": "requires-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.15.0"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.7"
+      ]
+    },
+    {
+      "consumer": "root",
+      "dep": "node-control",
+      "currentVersion": "22.11.0",
+      "candidates": [
+        "22.12.0",
+        "24.11.1"
+      ],
+      "allowedVersions": null,
+      "offered": [
+        "22.12.0",
+        "24.11.1"
+      ]
+    },
+    {
+      "consumer": "ansible",
+      "dep": "mise",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.14.11",
+        "3.15.0rc1",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "<3.14.0",
+      "offered": []
+    },
+    {
+      "consumer": "ansible",
+      "dep": "mise-on-3.15",
+      "currentVersion": "3.15.2",
+      "candidates": [
+        "3.15.3"
+      ],
+      "allowedVersions": "<3.14.0",
+      "offered": []
+    },
+    {
+      "consumer": "ansible",
+      "dep": "pyenv",
+      "currentVersion": "3.13",
+      "candidates": [
+        "3.14",
+        "3.15"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14"
+      ]
+    },
+    {
+      "consumer": "ansible",
+      "dep": "dockerfile-minor-tag",
+      "currentVersion": "3.14-slim",
+      "candidates": [
+        "3.15-slim"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": []
+    },
+    {
+      "consumer": "ansible",
+      "dep": "dockerfile-patch-tag",
+      "currentVersion": "3.14.2-slim",
+      "candidates": [
+        "3.14.3-slim",
+        "3.14.11-slim",
+        "3.15.0-slim",
+        "3.15.3-slim"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.3-slim",
+        "3.14.11-slim"
+      ]
+    },
+    {
+      "consumer": "ansible",
+      "dep": "setup-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.11",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.11"
+      ]
+    },
+    {
+      "consumer": "ansible",
+      "dep": "requires-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.15.0"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.7"
+      ]
+    },
+    {
+      "consumer": "ansible",
+      "dep": "node-control",
+      "currentVersion": "22.11.0",
+      "candidates": [
+        "22.12.0",
+        "24.11.1"
+      ],
+      "allowedVersions": null,
+      "offered": [
+        "22.12.0",
+        "24.11.1"
+      ]
+    },
+    {
+      "consumer": "mcp",
+      "dep": "mise",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.14.11",
+        "3.15.0rc1",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "<3.14.0",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "mise-on-3.15",
+      "currentVersion": "3.15.2",
+      "candidates": [
+        "3.15.3"
+      ],
+      "allowedVersions": "<3.14.0",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "pyenv",
+      "currentVersion": "3.13",
+      "candidates": [
+        "3.14",
+        "3.15"
+      ],
+      "allowedVersions": "<=3.13",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "dockerfile-minor-tag",
+      "currentVersion": "3.14-slim",
+      "candidates": [
+        "3.15-slim"
+      ],
+      "allowedVersions": "<=3.13",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "dockerfile-patch-tag",
+      "currentVersion": "3.14.2-slim",
+      "candidates": [
+        "3.14.3-slim",
+        "3.14.11-slim",
+        "3.15.0-slim",
+        "3.15.3-slim"
+      ],
+      "allowedVersions": "<=3.13",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "setup-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.11",
+        "3.15.0",
+        "3.15.3"
+      ],
+      "allowedVersions": "/^3\\.(?:[0-9]|1[0-4])(?:[.-]|$)/",
+      "offered": [
+        "3.14.11"
+      ]
+    },
+    {
+      "consumer": "mcp",
+      "dep": "requires-python",
+      "currentVersion": "3.14.6",
+      "candidates": [
+        "3.14.7",
+        "3.15.0"
+      ],
+      "allowedVersions": "<3.14",
+      "offered": []
+    },
+    {
+      "consumer": "mcp",
+      "dep": "node-control",
+      "currentVersion": "22.11.0",
+      "candidates": [
+        "22.12.0",
+        "24.11.1"
+      ],
+      "allowedVersions": null,
+      "offered": [
+        "22.12.0",
+        "24.11.1"
+      ]
+    }
+  ]
+}

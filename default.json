@@ -25,5 +25,12 @@
     ],
     "automerge": true,
     "minimumReleaseAge": null
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Hold the Python runtime on the 3.14 line across mise, pyenv, Docker, and setup-python; patches still flow, and moving to a newer line is a deliberate edit here (D018)",
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.15"
+    }
+  ]
 }

@@ -69,7 +69,8 @@ Examples:
 - `kubernetes.json` – Kubernetes, Helm, Kustomize, and Talhelper repos.
 
 > Note: `mise.json` is globally included in `default.json` for mise-managed development tool updates.
-> Python runtime caps are handled in stack-specific presets (`python-mcp.json`, `ansible.json`).
+> `default.json` holds the Python runtime on one stable line for every consumer (D018). Stricter, stack-specific
+> Python caps stay in `python-mcp.json` and `ansible.json`.
 
 ---
 

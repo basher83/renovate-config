@@ -15,9 +15,9 @@ eza = "0.23.5"
 fd = "10.5.2"
 rg = "16.0.0"
 git-cliff = "2.14.2"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 lychee = "0.24.2"
-prek = "0.3.11"
+prek = "0.6.1"
 
 # === Changelog tasks ===
 [tasks.changelog]
@@ -76,17 +76,17 @@ run = "npx --yes --package renovate -- renovate-config-validator --strict *.json
 # === Bundle finalization: deterministic outputs owned by code ===
 [tasks."bundle:generate"]
 description = "Regenerate all governed directory indexes from document metadata"
-tools = { uv = "0.12.3" }
+tools = { uv = "0.14.0" }
 run = "uv run --script bundle/references/generators/generate_indexes.py --write"
 
 [tasks."bundle:check"]
 description = "Check metadata, links, generated index drift, and capture fidelity"
-tools = { uv = "0.12.3" }
+tools = { uv = "0.14.0" }
 run = "uv run --script bundle/references/attesters/check_bundle.py"
 
 [tasks."bundle:test"]
 description = "Run standalone bundle regression tests"
-tools = { uv = "0.12.3" }
+tools = { uv = "0.14.0" }
 run = "uv run --script bundle/references/attesters/test_check_bundle.py"
 
 [tasks."bundle:finalize"]
@@ -99,5 +99,5 @@ mise run bundle:check
 
 [tasks."bundle:lint"]
 description = "Lint all authored governance documents and generated navigation"
-tools = { uv = "0.12.3", rumdl = "0.2.78" }
+tools = { uv = "0.14.0", rumdl = "0.2.78" }
 run = "uv run --script bundle/references/attesters/lint_bundle.py"

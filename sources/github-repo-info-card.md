@@ -1,5 +1,8 @@
 # basher83 repo info card — 2026-10-06 · 92 repos
 
+A snapshot from that date. The current inventory is
+[portfolio-governance](https://github.com/basher83/portfolio-governance/blob/main/portfolio/README.md).
+
 | Repo | Language | Created | What it says it is |
 |---|---|---|---|
 | .github | — | 2025-07-09 | Shared GitHub workflows. |
